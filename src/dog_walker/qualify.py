@@ -39,10 +39,23 @@ PROMPT_CAP_PER_M = 0.30
 COMPLETION_CAP_PER_M = 1.20
 
 # always in the list, price cap notwithstanding
+# NOTE: a pin is a standing bet that a slug keeps existing. inclusionai/
+# ling-3.0-flash -- the 2026-09-18 measurement winner -- was delisted from
+# OpenRouter some time before 2026-12-23, and because it was both PINNED here
+# and agent.DEFAULT_MODEL, every visitor who did not touch the picker got
+# "HTTP Error 404: Not Found". Re-pin to something that passes the gate, and
+# prefer dated/stable slugs over floating "latest" aliases, which move.
 PINNED: dict[str, str] = {
-    "inclusionai/ling-3.0-flash": "Ling 3.0 Flash — measurement winner (default)",
-    "anthropic/claude-haiku-4.5": "Claude Haiku 4.5 — frontier contrast (pinned)",
+    "qwen/qwen4-35b-a3b": "Qwen4 35B A3B — 3/3, median 14s, $0.02/M in (default)",
+    "anthropic/claude-haiku-4.5": "Claude Haiku 4.5 — 3/3, median 18s, frontier contrast (pinned)",
 }
+
+# The gate below is ONE run. That is enough to prove a model can reach a
+# validated submit_plan, and NOT enough to pick a default:
+# thinkingmachines/inkling-2-mini passed the gate in 11.5s on 2026-12-23 and
+# then went 0/3 on repeat (auditor vetoes, then no submit_plan in 14 rounds).
+# Re-run at k>=3 before promoting anything to PINNED -- or use
+# dog_walker.measure, which is the real instrument.
 
 MAX_CANDIDATES = 10   # qualification is live and costs pennies; bound it
 KEEP = 4              # discovered slots in the final list (plus PINNED)

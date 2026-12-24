@@ -53,7 +53,7 @@ OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
 # ling-3.0-flash won the 2026-09-14 measurement sweep outright: 35/35
 # passes at ~$0.0004/plan and ~10s, cheapest and fastest of the field
 # (qwen3-8b, the prior default, placed 5th of 6). See dog_walker.measure.
-DEFAULT_MODEL = "inclusionai/ling-3.0-flash"
+DEFAULT_MODEL = "qwen/qwen4-35b-a3b"
 
 MAX_ROUNDS = 14
 # Resilience budget. The design that failed twice: a per-CALL timeout is the

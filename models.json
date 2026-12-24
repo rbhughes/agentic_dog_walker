@@ -1,6 +1,5 @@
 {
-  "generated_at": "2026-09-18T16:27:04.349226-05:00",
-  "source": "2026-09-18 measurement sweep (dog_walker.measure): 6 models x 8 scenarios x k=5 = 240 runs, $1.96; labels carry measured pass rate, median cost per plan and median seconds. Runs not attributable to the model (provider/harness/host) are excluded from the rate: 2 of 240, both gpt-oss-120b provider faults.",
+  "generated_at": "2026-12-23T19:25:17.404141-06:00",
   "criteria": {
     "prompt_cap_per_m": 0.3,
     "completion_cap_per_m": 1.2,
@@ -12,34 +11,27 @@
   },
   "models": [
     {
-      "id": "inclusionai/ling-3.0-flash",
-      "label": "Ling 3.0 Flash — 100%, $0.0004/plan, 15s (default)"
+      "id": "qwen/qwen4-35b-a3b",
+      "label": "Qwen4 35B A3B — 3/3, median 14s, $0.02/M in (default)"
     },
     {
       "id": "anthropic/claude-haiku-4.5",
-      "label": "Claude Haiku 4.5 — 100%, $0.0331/plan, 22s (frontier contrast)"
+      "label": "Claude Haiku 4.5 — 3/3, median 18s, frontier contrast (pinned)"
     },
     {
-      "id": "qwen/qwen3.7-flash",
-      "label": "Qwen3.7 Flash — 100%, $0.0008/plan, 30s"
-    },
-    {
-      "id": "openai/gpt-oss-120b",
-      "label": "gpt-oss-120b — 95%, $0.0012/plan, 128s (slowest)"
-    },
-    {
-      "id": "qwen/qwen3-8b",
-      "label": "Qwen3 8B — 85%, $0.0065/plan, 75s (prior default)"
-    },
-    {
-      "id": "inception/mercury-2.5",
-      "label": "Mercury 2.5 — 100%, $0.0014/plan, 11s (fastest)"
+      "id": "deepseek/deepseek-v4.1-flash-1214",
+      "label": "DeepSeek V4.1 Flash 1214 — 3/3, median 24s, $0.01/M in"
     }
   ],
   "rejected": [
     {
-      "id": "openai/gpt-oss-20b",
-      "reason": "no submit_plan within 14 rounds; last message: "
+      "id": "thinkingmachines/inkling-2-mini",
+      "reason": "0/3 at k=3 (3 auditor vetoes; then no submit_plan within 14 rounds) despite passing the single-run gate in 11.5s"
+    },
+    {
+      "id": "~deepseek/deepseek-flash-latest",
+      "reason": "2/3 at k=3 (one run with no submit_plan within 14 rounds); also a floating 'latest' alias, so what it points at can change under the allowlist"
     }
-  ]
+  ],
+  "source": "2026-12-23 re-qualification + k=3 confirmation, after the previous default inclusionai/ling-3.0-flash was delisted from OpenRouter and returned 404 for every visitor who did not touch the picker. Each model listed here reached a validated submit_plan 3 times out of 3; medians are over those runs. k=3 is a smoke test, not the 2026-09-18 sweep (6 models x 8 scenarios x k=5 = 240 runs, $1.96) -- re-run dog_walker.measure for real pass rates with intervals."
 }
